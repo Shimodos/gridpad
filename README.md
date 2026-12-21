@@ -1,3 +1,3 @@
-# AppGrid website
+# Gridpad
 
-The public site and download page for AppGrid.
+The website and downloads for Gridpad, a Launchpad-style app grid for macOS.
