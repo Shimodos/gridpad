@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridpad — the app grid macOS used to have</title>
+<meta name="description" content="Gridpad brings back the full-screen app grid on macOS: every app on one screen, folders, search, a shortcut of your choice and a trackpad pinch.">
+<meta property="og:title" content="Gridpad — the app grid macOS used to have">
+<meta property="og:description" content="Every app on one screen, with folders, search, a shortcut of your choice and a trackpad pinch.">
+<meta property="og:image" content="assets/dark-wallpaper.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">
+    <img src="assets/icon.png" alt="" width="28" height="28">
+    <span>Gridpad</span>
+  </a>
+  <nav>
+    <a href="#features" data-i18n="nav.features">Features</a>
+    <a href="#pro" data-i18n="nav.pro">Pro</a>
+    <a href="#download" data-i18n="nav.download">Download</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="uk">UK</button>
+      <button data-lang="ru">RU</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="hero-icon" src="assets/icon.png" alt="" width="96" height="96">
+    <h1 data-i18n="hero.title">The app grid macOS used to have</h1>
+    <p class="lead" data-i18n="hero.lead">Every app on one screen. Open it with a shortcut, a pinch or a corner of the screen, type a few letters, press Return.</p>
+    <div class="cta">
+      <a class="button primary" href="#download" data-i18n="hero.cta">Download for Mac</a>
+      <a class="button" href="#features" data-i18n="hero.more">See what it does</a>
+    </div>
+    <p class="fine" data-i18n="hero.req">macOS 14 or later · Apple silicon</p>
+
+    <figure class="shot">
+      <div class="shot-tabs" role="tablist">
+        <button role="tab" data-shot="dark-wallpaper" class="on" data-i18n="shot.darkWall">Dark · wallpaper</button>
+        <button role="tab" data-shot="light-wallpaper" data-i18n="shot.lightWall">Light · wallpaper</button>
+        <button role="tab" data-shot="dark-solid" data-i18n="shot.darkSolid">Dark · solid</button>
+        <button role="tab" data-shot="light-solid" data-i18n="shot.lightSolid">Light · solid</button>
+      </div>
+      <img id="shot" src="assets/dark-wallpaper.jpg" width="2400" height="1561" alt="Gridpad showing a full-screen grid of apps with a search bar on top">
+    </figure>
+  </section>
+
+  <section id="features" class="block">
+    <h2 data-i18n="features.title">Everything the old grid did</h2>
+    <div class="cards">
+      <article>
+        <h3 data-i18n="f.grid.t">All your apps, full screen</h3>
+        <p data-i18n="f.grid.d">Pages you swipe through with the trackpad, the mouse wheel or the arrow keys. The Dock stays on top and usable.</p>
+      </article>
+      <article>
+        <h3 data-i18n="f.search.t">Search as you type</h3>
+        <p data-i18n="f.search.d">The search field is focused the moment the grid opens. Type, press Return, the app starts.</p>
+      </article>
+      <article>
+        <h3 data-i18n="f.folders.t">Folders and your own order</h3>
+        <p data-i18n="f.folders.d">Drag icons to rearrange them, drop one onto another to make a folder, rename it in place.</p>
+      </article>
+      <article>
+        <h3 data-i18n="f.open.t">Opens the way you like</h3>
+        <p data-i18n="f.open.d">A global shortcut of your choice, a four- or five-finger pinch on the trackpad, the Dock icon or the menu bar.</p>
+      </article>
+      <article>
+        <h3 data-i18n="f.look.t">Light, dark, glass or wallpaper</h3>
+        <p data-i18n="f.look.d">Follows the system theme or keeps its own. The background can be glass, your blurred desktop picture, or solid.</p>
+      </article>
+      <article>
+        <h3 data-i18n="f.quiet.t">Quiet and private</h3>
+        <p data-i18n="f.quiet.d">Starts at login and waits. No account, no analytics, no network connections: it only reads your Applications folders.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pro" class="block">
+    <h2><span data-i18n="pro.title">More with</span> <span class="badge">PRO</span></h2>
+    <p class="sub" data-i18n="pro.sub">The standard version is complete on its own. Pro adds ways to open the grid and to shape it.</p>
+    <ul class="pro-list">
+      <li><b data-i18n="p.f4.t">F4 key</b><span data-i18n="p.f4.d">Open the grid with the key that used to do it.</span></li>
+      <li><b data-i18n="p.corner.t">Hot corner</b><span data-i18n="p.corner.d">Rest the pointer in a corner of the screen.</span></li>
+      <li><b data-i18n="p.scroll.t">Scrolling</b><span data-i18n="p.scroll.d">One continuous list instead of pages.</span></li>
+      <li><b data-i18n="p.size.t">Grid size</b><span data-i18n="p.size.d">Choose how many columns and rows fit on screen.</span></li>
+      <li><b data-i18n="p.hide.t">Hidden apps</b><span data-i18n="p.hide.d">Keep apps off the grid; search still finds them.</span></li>
+      <li><b data-i18n="p.folders.t">Extra folders</b><span data-i18n="p.folders.d">Show apps that live outside Applications.</span></li>
+    </ul>
+  </section>
+
+  <section id="download" class="block download">
+    <h2 data-i18n="dl.title">Download</h2>
+    <p class="sub" data-i18n="dl.sub">The first public build is on its way. It will appear on the releases page.</p>
+    <div class="cta">
+      <a class="button primary" href="https://github.com/Shimodos/gridpad/releases" data-i18n="dl.button">Open the releases page</a>
+    </div>
+    <p class="fine" data-i18n="dl.note">macOS 14 or later · Apple silicon. On first launch macOS asks you to confirm opening an app downloaded from the internet.</p>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Gridpad</span>
+  <a href="https://github.com/Shimodos/gridpad">GitHub</a>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
