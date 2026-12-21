@@ -119,9 +119,43 @@ setLanguage(initialLanguage());
 // Screenshot switcher.
 const shot = document.getElementById("shot");
 const shotButtons = [...document.querySelectorAll("[data-shot]")];
+let shotPicked = false;
+
+function showShot(name) {
+  shot.src = `assets/${name}.jpg`;
+  for (const b of shotButtons) b.classList.toggle("on", b.dataset.shot === name);
+}
 for (const b of shotButtons) {
   b.addEventListener("click", () => {
-    shot.src = `assets/${b.dataset.shot}.jpg`;
-    for (const other of shotButtons) other.classList.toggle("on", other === b);
+    shotPicked = true;
+    showShot(b.dataset.shot);
   });
 }
+
+// Theme: follows the system until the visitor presses the button.
+const root = document.documentElement;
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function shownTheme() {
+  return root.dataset.theme || (systemDark.matches ? "dark" : "light");
+}
+function syncTheme() {
+  const theme = shownTheme();
+  root.dataset.shown = theme; // picks the sun or the moon icon
+  // The screenshot matches the page until the visitor chooses one.
+  if (!shotPicked) showShot(`${theme}-wallpaper`);
+}
+document.getElementById("theme").addEventListener("click", () => {
+  const next = shownTheme() === "dark" ? "light" : "dark";
+  // Choosing what the system already shows goes back to following the system.
+  if (next === (systemDark.matches ? "dark" : "light")) {
+    delete root.dataset.theme;
+    try { localStorage.removeItem("theme"); } catch {}
+  } else {
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  }
+  syncTheme();
+});
+systemDark.addEventListener("change", syncTheme);
+syncTheme();

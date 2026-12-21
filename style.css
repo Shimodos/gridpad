@@ -1,4 +1,31 @@
 :root {
+  --accent-ink: #ffffff;
+  --pro: #2fbf71;
+  --wide: 1120px;
+  /* Light theme: the default when the system has no preference. */
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --line: #dfe2e8;
+  --text: #14161b;
+  --muted: #5d6474;
+  --accent: #2f6bff;
+  --shadow: 0 30px 70px rgba(30, 40, 70, 0.18);
+}
+/* Dark theme: follows the system, unless the visitor picked a theme with the button. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d0e12;
+    --panel: #16181f;
+    --line: #262a35;
+    --text: #eef0f5;
+    --muted: #9aa1b2;
+    --accent: #5b8cff;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0d0e12;
   --panel: #16181f;
@@ -6,9 +33,7 @@
   --text: #eef0f5;
   --muted: #9aa1b2;
   --accent: #5b8cff;
-  --accent-ink: #ffffff;
-  --pro: #2fbf71;
-  --wide: 1120px;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
 * { box-sizing: border-box; }
@@ -41,6 +66,15 @@ nav a:hover { color: var(--text); }
   padding: 4px 9px; cursor: pointer;
 }
 .lang button.on { background: var(--line); color: var(--text); }
+.theme {
+  display: grid; place-items: center; width: 32px; height: 28px; padding: 0;
+  background: none; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--muted); cursor: pointer;
+}
+.theme:hover { color: var(--text); }
+.theme svg { width: 16px; height: 16px; }
+.theme .moon, :root[data-shown="dark"] .theme .sun { display: none; }
+:root[data-shown="dark"] .theme .moon { display: block; }
 
 .hero { text-align: center; padding: 72px 20px 40px; }
 .hero-icon { margin: 0 auto 22px; border-radius: 22px; }
@@ -69,7 +103,7 @@ h1 {
 .shot-tabs button.on { background: var(--text); border-color: var(--text); color: var(--bg); }
 .shot img {
   width: 100%; border-radius: 14px; border: 1px solid var(--line);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow);
 }
 
 .block { max-width: var(--wide); margin: 0 auto; padding: 84px 20px 0; }
@@ -104,6 +138,7 @@ footer {
 footer a:hover { color: var(--text); }
 
 @media (max-width: 640px) {
+  nav { gap: 10px; }
   nav > a { display: none; }
   .hero { padding-top: 48px; }
   .block { padding-top: 64px; }
