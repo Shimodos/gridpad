@@ -127,6 +127,18 @@ h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
 .pro-list li { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); }
 .pro-list span { color: var(--muted); font-size: 16px; }
 
+.pro-shot { margin-top: 34px; }
+.pro-shot figcaption { margin-top: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+.compare-title { margin: 56px 0 0; font-size: 22px; }
+.compare-wrap { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare th, .compare td { padding: 13px 20px; border-top: 1px solid var(--line); text-align: center; }
+.compare thead th { border-top: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+.compare th:first-child { text-align: left; font-weight: 500; }
+.compare td { width: 110px; color: var(--muted); }
+.compare td:last-child { color: var(--pro); font-weight: 700; }
+.compare tbody td:nth-child(2) { color: var(--text); }
+
 .download { text-align: center; padding-bottom: 20px; }
 .download .sub { margin-left: auto; margin-right: auto; }
 
@@ -143,3 +155,5 @@ footer a:hover { color: var(--text); }
   .hero { padding-top: 48px; }
   .block { padding-top: 64px; }
 }
+
+[id] { scroll-margin-top: 72px; }
