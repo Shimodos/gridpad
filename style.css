@@ -139,6 +139,11 @@ h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
 .compare td:last-child { color: var(--pro); font-weight: 700; }
 .compare tbody td:nth-child(2) { color: var(--text); }
 
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 44px; text-align: left; }
+.steps article { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.steps ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+.steps li + li { margin-top: 8px; }
+
 .download { text-align: center; padding-bottom: 20px; }
 .download .sub { margin-left: auto; margin-right: auto; }
 

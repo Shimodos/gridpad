@@ -47,7 +47,7 @@
       <a class="button primary" href="#download" data-i18n="hero.cta">Download for Mac</a>
       <a class="button" href="#features" data-i18n="hero.more">See what it does</a>
     </div>
-    <p class="fine" data-i18n="hero.req">macOS 14 or later · Apple silicon</p>
+    <p class="fine" data-i18n="hero.req">macOS 14 or later · Apple silicon and Intel</p>
 
     <figure class="shot">
       <div class="shot-tabs" role="tablist">
@@ -137,11 +137,37 @@
 
   <section id="download" class="block download">
     <h2 data-i18n="dl.title">Download</h2>
-    <p class="sub" data-i18n="dl.sub">The first public build is on its way. It will appear on the releases page.</p>
+    <p class="sub" data-i18n="dl.sub">A free test build. Everything in the standard version works without a key.</p>
     <div class="cta">
-      <a class="button primary" href="https://github.com/Shimodos/gridpad/releases" data-i18n="dl.button">Open the releases page</a>
+      <a class="button primary" href="https://github.com/Shimodos/gridpad/releases/latest/download/Gridpad.zip" data-i18n="dl.button">Download Gridpad</a>
+      <a class="button" href="https://github.com/Shimodos/gridpad/releases" data-i18n="dl.all">All versions</a>
     </div>
-    <p class="fine" data-i18n="dl.note">macOS 14 or later · Apple silicon. On first launch macOS asks you to confirm opening an app downloaded from the internet.</p>
+    <p class="fine" data-i18n="dl.note">macOS 14 or later · Apple silicon and Intel · 2.6 MB</p>
+
+    <div class="steps">
+      <article>
+        <h3 data-i18n="s.install.t">Install</h3>
+        <ol>
+          <li data-i18n="s.install.1">Open the downloaded archive and move Gridpad to the Applications folder.</li>
+          <li data-i18n="s.install.2">Open Gridpad. macOS will say it cannot verify the app: this build is not signed with an Apple developer certificate yet.</li>
+          <li data-i18n="s.install.3">Open System Settings → Privacy &amp; Security, scroll down and press Open Anyway.</li>
+        </ol>
+      </article>
+      <article>
+        <h3 data-i18n="s.use.t">Open the grid</h3>
+        <ol>
+          <li data-i18n="s.use.1">Press Control-Option-L, or pinch with four fingers on the trackpad.</li>
+          <li data-i18n="s.use.2">Change the shortcut and everything else in Settings: the button at the end of the search bar.</li>
+        </ol>
+      </article>
+      <article>
+        <h3 data-i18n="s.key.t">Turn on Pro</h3>
+        <ol>
+          <li data-i18n="s.key.1">Open Settings and find Version at the top.</li>
+          <li data-i18n="s.key.2">Paste your licence key, the whole line that starts with GRIDPAD-, and press Activate.</li>
+        </ol>
+      </article>
+    </div>
   </section>
 </main>
 
