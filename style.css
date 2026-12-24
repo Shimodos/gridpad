@@ -2,30 +2,7 @@
   --accent-ink: #ffffff;
   --pro: #2fbf71;
   --wide: 1120px;
-  /* Light theme: the default when the system has no preference. */
-  color-scheme: light;
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --line: #dfe2e8;
-  --text: #14161b;
-  --muted: #5d6474;
-  --accent: #2f6bff;
-  --shadow: 0 30px 70px rgba(30, 40, 70, 0.18);
-}
-/* Dark theme: follows the system, unless the visitor picked a theme with the button. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0d0e12;
-    --panel: #16181f;
-    --line: #262a35;
-    --text: #eef0f5;
-    --muted: #9aa1b2;
-    --accent: #5b8cff;
-    --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-  }
-}
-:root[data-theme="dark"] {
+  /* Dark theme: the default. */
   color-scheme: dark;
   --bg: #0d0e12;
   --panel: #16181f;
@@ -34,6 +11,17 @@
   --muted: #9aa1b2;
   --accent: #5b8cff;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+/* Light theme: when the visitor picks it with the button. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --line: #dfe2e8;
+  --text: #14161b;
+  --muted: #5d6474;
+  --accent: #2f6bff;
+  --shadow: 0 30px 70px rgba(30, 40, 70, 0.18);
 }
 
 * { box-sizing: border-box; }

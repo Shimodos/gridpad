@@ -66,7 +66,6 @@ const STRINGS = {
     "dl.button": "Завантажити Gridpad",
     "dl.all": "Усі версії",
     "s.install.t": "Встановлення",
-    "s.install.1": "Відкрийте завантажений архів і перенесіть Gridpad до теки «Програми».",
     "s.install.2": "Відкрийте Gridpad. macOS повідомить, що не може перевірити програму: цю збірку ще не підписано сертифікатом розробника Apple.",
     "s.install.3": "Відкрийте Системні параметри → Приватність і безпека, прокрутіть униз і натисніть «Усе одно відкрити».",
     "s.use.t": "Відкрийте сітку",
@@ -93,6 +92,7 @@ const STRINGS = {
     "p.trash.t": "Видалення у Смітник",
     "p.trash.d": "Приберіть програму з Mac просто із сітки.",
     "c.trash": "Видалення програм у Смітник із сітки",
+    "s.install.1": "Відкрийте завантажений образ диска й перетягніть Gridpad у теку «Програми».",
     "dl.note": "macOS 14 або новіша · Apple silicon та Intel · 2,8 МБ · оновлюється сама",
   },
   ru: {
@@ -161,7 +161,6 @@ const STRINGS = {
     "dl.button": "Скачать Gridpad",
     "dl.all": "Все версии",
     "s.install.t": "Установка",
-    "s.install.1": "Откройте скачанный архив и перенесите Gridpad в папку «Программы».",
     "s.install.2": "Откройте Gridpad. macOS сообщит, что не может проверить программу: эта сборка пока не подписана сертификатом разработчика Apple.",
     "s.install.3": "Откройте Системные настройки → Конфиденциальность и безопасность, прокрутите вниз и нажмите «Всё равно открыть».",
     "s.use.t": "Откройте сетку",
@@ -188,6 +187,7 @@ const STRINGS = {
     "p.trash.t": "Удаление в Корзину",
     "p.trash.d": "Уберите программу с Mac прямо из сетки.",
     "c.trash": "Удаление программ в Корзину из сетки",
+    "s.install.1": "Откройте скачанный образ диска и перетащите Gridpad в папку «Программы».",
     "dl.note": "macOS 14 или новее · Apple silicon и Intel · 2,8 МБ · обновляется сама",
   },
 };
@@ -209,8 +209,7 @@ function initialLanguage() {
     const saved = localStorage.getItem("lang");
     if (saved) return saved;
   } catch {}
-  const code = (navigator.language || "en").slice(0, 2).toLowerCase();
-  return code in STRINGS ? code : "en";
+  return "en"; // English unless the visitor picked another language
 }
 
 for (const b of langButtons) b.addEventListener("click", () => setLanguage(b.dataset.lang));
@@ -232,12 +231,11 @@ for (const b of shotButtons) {
   });
 }
 
-// Theme: follows the system until the visitor presses the button.
+// Theme: dark unless the visitor picked light with the button.
 const root = document.documentElement;
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
 function shownTheme() {
-  return root.dataset.theme || (systemDark.matches ? "dark" : "light");
+  return root.dataset.theme === "light" ? "light" : "dark";
 }
 function syncTheme() {
   const theme = shownTheme();
@@ -247,16 +245,13 @@ function syncTheme() {
   document.getElementById("pro-shot").src = `assets/pro-${theme}.jpg`;
 }
 document.getElementById("theme").addEventListener("click", () => {
-  const next = shownTheme() === "dark" ? "light" : "dark";
-  // Choosing what the system already shows goes back to following the system.
-  if (next === (systemDark.matches ? "dark" : "light")) {
+  if (shownTheme() === "dark") {
+    root.dataset.theme = "light";
+    try { localStorage.setItem("theme", "light"); } catch {}
+  } else {
     delete root.dataset.theme;
     try { localStorage.removeItem("theme"); } catch {}
-  } else {
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
   }
   syncTheme();
 });
-systemDark.addEventListener("change", syncTheme);
 syncTheme();

@@ -11,8 +11,8 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
 <script>
-  // Apply a saved theme before the first paint, so the page does not flash.
-  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+  // Apply a saved light theme before the first paint, so the page does not flash.
+  try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}
 </script>
 </head>
 <body>
@@ -150,7 +150,7 @@
     <h2 data-i18n="dl.title">Download</h2>
     <p class="sub" data-i18n="dl.sub">A free test build. Everything in the standard version works without a key.</p>
     <div class="cta">
-      <a class="button primary" href="https://github.com/Shimodos/gridpad/releases/latest/download/Gridpad.zip" data-i18n="dl.button">Download Gridpad</a>
+      <a class="button primary" href="https://github.com/Shimodos/gridpad/releases/latest/download/Gridpad.dmg" data-i18n="dl.button">Download Gridpad</a>
       <a class="button" href="https://github.com/Shimodos/gridpad/releases" data-i18n="dl.all">All versions</a>
     </div>
     <p class="fine" data-i18n="dl.note">macOS 14 or later · Apple silicon and Intel · 2.8 MB · updates itself</p>
@@ -159,7 +159,7 @@
       <article>
         <h3 data-i18n="s.install.t">Install</h3>
         <ol>
-          <li data-i18n="s.install.1">Open the downloaded archive and move Gridpad to the Applications folder.</li>
+          <li data-i18n="s.install.1">Open the downloaded disk image and drag Gridpad to the Applications folder.</li>
           <li data-i18n="s.install.2">Open Gridpad. macOS will say it cannot verify the app: this build is not signed with an Apple developer certificate yet.</li>
           <li data-i18n="s.install.3">Open System Settings → Privacy &amp; Security, scroll down and press Open Anyway.</li>
           <li data-i18n="s.install.4">Later versions install from inside the app: Settings → Updates.</li>
